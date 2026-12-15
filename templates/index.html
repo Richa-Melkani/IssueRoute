@@ -60,13 +60,21 @@ footer{margin-top:28px;color:var(--muted);font-size:.85rem}
 <div class="wrap">
   <header>
     <h1>IssueRoute</h1>
+<<<<<<< HEAD
     <p>Write a complaint. See which department gets it.</p>
+=======
+>>>>>>> 1c30fbe (redesign the UI)
   </header>
 
   <div class="grid">
     <section class="panel">
+<<<<<<< HEAD
       <label for="complaint">Complaint</label>
       <textarea id="complaint" maxlength="1000" placeholder="Describe the problem in your own words, for example what happened and where."></textarea>
+=======
+      <label for="complaint">Enter Complaint</label>
+      <textarea id="complaint" maxlength="1000" placeholder="Enter the problem"></textarea>
+>>>>>>> 1c30fbe (redesign the UI)
       <div class="row">
         <span class="count" id="count">0 / 1000</span>
         <button class="go" id="send">Route complaint</button>
@@ -83,6 +91,7 @@ footer{margin-top:28px;color:var(--muted);font-size:.85rem}
     <section class="panel slip" aria-live="polite" id="result">
       <div class="empty">
         <strong>No complaint routed yet</strong>
+<<<<<<< HEAD
         The department and the decision will show up here.
       </div>
     </section>
@@ -150,6 +159,72 @@ function show(d){
   if (d.message) out.appendChild(el("div", "note", d.message));
 }
 
+=======
+      </div>
+    </section>
+  </div>
+</div>
+
+<script>
+const box = document.getElementById("complaint");
+const btn = document.getElementById("send");
+const out = document.getElementById("result");
+const count = document.getElementById("count");
+
+box.addEventListener("input", () => { count.textContent = box.value.length + " / 1000"; });
+
+document.querySelectorAll(".try button").forEach(b => {
+  b.addEventListener("click", () => {
+    box.value = b.dataset.t;
+    box.dispatchEvent(new Event("input"));
+    box.focus();
+  });
+});
+
+function el(tag, cls, text){
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text !== undefined) e.textContent = text;
+  return e;
+}
+
+function show(d){
+  out.replaceChildren();
+  const auto = d.status === "Auto Routed";
+  const multi = d.status === "Multiple Departments Detected";
+  out.appendChild(el("div", "status " + (auto ? "s-ok" : multi ? "s-multi" : "s-warn"),
+    auto ? "Routed automatically" : multi ? "Sent to several departments" : "Needs a person to review"));
+
+  const dl = el("dl");
+  dl.appendChild(el("dt", null, d.departments.length > 1 ? "Departments" : "Department"));
+  const dd = el("dd");
+  if (d.departments.length === 0){
+    dd.appendChild(el("span", "dept", "Not decided"));
+  } else if (d.departments.length === 1){
+    dd.appendChild(el("span", "dept", d.departments[0]));
+  } else {
+    const w = el("div", "dept depts");
+    d.departments.forEach(x => w.appendChild(el("span", null, x)));
+    dd.appendChild(w);
+  }
+  dl.appendChild(dd);
+
+  dl.appendChild(el("dt", null, "Complaint type"));
+  dl.appendChild(el("dd", null, d.complaint_type));
+
+  if (typeof d.margin === "number"){
+    dl.appendChild(el("dt", null, "Gap between best and second-best department (needs 0.3 or more)"));
+    const dd2 = el("dd", null, d.margin.toFixed(2));
+    const g = el("div", "gap"); const i = el("i");
+    i.style.width = Math.min(100, d.margin / 1.0 * 100) + "%";
+    g.appendChild(i); dd2.appendChild(g);
+    dl.appendChild(dd2);
+  }
+  out.appendChild(dl);
+  if (d.message) out.appendChild(el("div", "note", d.message));
+}
+
+>>>>>>> 1c30fbe (redesign the UI)
 function fail(msg){
   out.replaceChildren(el("div", "err", msg));
 }
