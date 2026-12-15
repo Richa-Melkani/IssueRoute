@@ -1,80 +1,327 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>IssueRoute – Student complaint desk</title>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&family=Newsreader:wght@600&display=swap" rel="stylesheet">
+
 <style>
-:root{
-  --bg:#e9edf3; --paper:#ffffff; --ink:#18213d; --muted:#5b6479;
-  --line:#c9d1df; --brand:#2c3a8f; --ok:#1c7a52; --ok-bg:#e3f3ec;
-  --warn:#a85a07; --warn-bg:#fbeedb; --multi:#5b2b8c; --multi-bg:#efe6f8;
+:root {
+  --bg:#e9edf3;
+  --paper:#ffffff;
+  --ink:#18213d;
+  --muted:#5b6479;
+  --line:#c9d1df;
+  --brand:#2c3a8f;
+  --ok:#1c7a52;
+  --ok-bg:#e3f3ec;
+  --warn:#a85a07;
+  --warn-bg:#fbeedb;
+  --multi:#5b2b8c;
+  --multi-bg:#efe6f8;
 }
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"Public Sans",system-ui,"Segoe UI",Arial,sans-serif;line-height:1.55}
-.wrap{max-width:1040px;margin:0 auto;padding:28px 20px 48px}
-header{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;border-bottom:2px solid var(--ink);padding-bottom:14px;margin-bottom:28px}
-h1{font-family:"Newsreader",Georgia,serif;font-size:2.1rem;margin:0;letter-spacing:-.01em}
-header p{margin:0;color:var(--muted);font-size:.95rem}
-.grid{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:start}
-@media(max-width:820px){.grid{grid-template-columns:1fr}}
-.panel{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:22px}
-label{display:block;font-weight:600;margin-bottom:8px}
-textarea{width:100%;min-height:170px;resize:vertical;padding:12px 14px;font:inherit;color:inherit;border:1px solid var(--line);border-radius:4px;background:#fbfcfe}
-textarea:focus,button:focus-visible{outline:3px solid #8f9bea;outline-offset:1px}
-.row{display:flex;justify-content:space-between;align-items:center;margin-top:10px;gap:12px;flex-wrap:wrap}
-.count{color:var(--muted);font-size:.85rem}
-button.go{background:var(--brand);color:#fff;border:0;border-radius:4px;padding:11px 22px;font:inherit;font-weight:600;cursor:pointer}
-button.go:hover{background:#222e75}
-button.go:disabled{opacity:.6;cursor:wait}
-.try{margin-top:22px;border-top:1px dashed var(--line);padding-top:16px}
-.try p{margin:0 0 8px;color:var(--muted);font-size:.9rem}
-.try button{display:block;width:100%;text-align:left;background:none;border:0;border-left:3px solid var(--line);padding:6px 10px;margin-bottom:6px;font:inherit;font-size:.92rem;color:var(--ink);cursor:pointer}
-.try button:hover{border-left-color:var(--brand);background:#f3f5fb}
-.slip{min-height:260px}
-.empty{color:var(--muted)}
-.empty strong{display:block;color:var(--ink);margin-bottom:4px}
-.status{display:inline-block;padding:5px 12px;border:2px solid currentColor;border-radius:4px;font-weight:700;transform:rotate(-2deg);margin-bottom:16px}
-.s-ok{color:var(--ok);background:var(--ok-bg)}
-.s-warn{color:var(--warn);background:var(--warn-bg)}
-.s-multi{color:var(--multi);background:var(--multi-bg)}
-.slip dl{margin:0}
-.slip dt{color:var(--muted);font-size:.85rem;margin-top:14px}
-.slip dd{margin:2px 0 0;font-size:1.05rem}
-.dept{font-family:"Newsreader",Georgia,serif;font-size:1.7rem;line-height:1.2}
-.depts span{display:inline-block;margin:0 8px 6px 0}
-.depts span+span::before{content:"+";margin-right:8px;color:var(--muted)}
-.gap{height:8px;background:#e3e8f1;border-radius:4px;margin-top:6px;overflow:hidden}
-.gap i{display:block;height:100%;background:var(--brand)}
-.note{margin-top:16px;padding-top:12px;border-top:1px solid var(--line);color:var(--muted);font-size:.92rem}
-.err{color:#a3262e;font-weight:600}
-footer{margin-top:28px;color:var(--muted);font-size:.85rem}
-@media(prefers-reduced-motion:no-preference){.status{animation:stamp .28s ease-out}}
-@keyframes stamp{from{transform:rotate(-2deg) scale(1.35);opacity:0}to{transform:rotate(-2deg) scale(1);opacity:1}}
+
+* {
+  box-sizing:border-box;
+}
+
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:"Public Sans",system-ui,"Segoe UI",Arial,sans-serif;
+  line-height:1.55;
+}
+
+.wrap {
+  max-width:1040px;
+  margin:0 auto;
+  padding:28px 20px 48px;
+}
+
+header {
+  display:flex;
+  justify-content:space-between;
+  align-items:baseline;
+  gap:16px;
+  flex-wrap:wrap;
+  border-bottom:2px solid var(--ink);
+  padding-bottom:14px;
+  margin-bottom:28px;
+}
+
+h1 {
+  font-family:"Newsreader",Georgia,serif;
+  font-size:2.1rem;
+  margin:0;
+  letter-spacing:-.01em;
+}
+
+header p {
+  margin:0;
+  color:var(--muted);
+  font-size:.95rem;
+}
+
+.grid {
+  display:grid;
+  grid-template-columns:1.1fr .9fr;
+  gap:24px;
+  align-items:start;
+}
+
+@media(max-width:820px) {
+  .grid {
+    grid-template-columns:1fr;
+  }
+}
+
+.panel {
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:6px;
+  padding:22px;
+}
+
+label {
+  display:block;
+  font-weight:600;
+  margin-bottom:8px;
+}
+
+textarea {
+  width:100%;
+  min-height:170px;
+  resize:vertical;
+  padding:12px 14px;
+  font:inherit;
+  color:inherit;
+  border:1px solid var(--line);
+  border-radius:4px;
+  background:#fbfcfe;
+}
+
+textarea:focus,
+button:focus-visible {
+  outline:3px solid #8f9bea;
+  outline-offset:1px;
+}
+
+.row {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-top:10px;
+  gap:12px;
+  flex-wrap:wrap;
+}
+
+.count {
+  color:var(--muted);
+  font-size:.85rem;
+}
+
+button.go {
+  background:var(--brand);
+  color:#fff;
+  border:0;
+  border-radius:4px;
+  padding:11px 22px;
+  font:inherit;
+  font-weight:600;
+  cursor:pointer;
+}
+
+button.go:hover {
+  background:#222e75;
+}
+
+button.go:disabled {
+  opacity:.6;
+  cursor:wait;
+}
+
+.try {
+  margin-top:22px;
+  border-top:1px dashed var(--line);
+  padding-top:16px;
+}
+
+.try p {
+  margin:0 0 8px;
+  color:var(--muted);
+  font-size:.9rem;
+}
+
+.try button {
+  display:block;
+  width:100%;
+  text-align:left;
+  background:none;
+  border:0;
+  border-left:3px solid var(--line);
+  padding:6px 10px;
+  margin-bottom:6px;
+  font:inherit;
+  font-size:.92rem;
+  color:var(--ink);
+  cursor:pointer;
+}
+
+.try button:hover {
+  border-left-color:var(--brand);
+  background:#f3f5fb;
+}
+
+.slip {
+  min-height:260px;
+}
+
+.empty {
+  color:var(--muted);
+}
+
+.empty strong {
+  display:block;
+  color:var(--ink);
+  margin-bottom:4px;
+}
+
+.status {
+  display:inline-block;
+  padding:5px 12px;
+  border:2px solid currentColor;
+  border-radius:4px;
+  font-weight:700;
+  transform:rotate(-2deg);
+  margin-bottom:16px;
+}
+
+.s-ok {
+  color:var(--ok);
+  background:var(--ok-bg);
+}
+
+.s-warn {
+  color:var(--warn);
+  background:var(--warn-bg);
+}
+
+.s-multi {
+  color:var(--multi);
+  background:var(--multi-bg);
+}
+
+.slip dl {
+  margin:0;
+}
+
+.slip dt {
+  color:var(--muted);
+  font-size:.85rem;
+  margin-top:14px;
+}
+
+.slip dd {
+  margin:2px 0 0;
+  font-size:1.05rem;
+}
+
+.dept {
+  font-family:"Newsreader",Georgia,serif;
+  font-size:1.7rem;
+  line-height:1.2;
+}
+
+.depts span {
+  display:inline-block;
+  margin:0 8px 6px 0;
+}
+
+.depts span+span::before {
+  content:"+";
+  margin-right:8px;
+  color:var(--muted);
+}
+
+.gap {
+  height:8px;
+  background:#e3e8f1;
+  border-radius:4px;
+  margin-top:6px;
+  overflow:hidden;
+}
+
+.gap i {
+  display:block;
+  height:100%;
+  background:var(--brand);
+}
+
+.note {
+  margin-top:16px;
+  padding-top:12px;
+  border-top:1px solid var(--line);
+  color:var(--muted);
+  font-size:.92rem;
+}
+
+.err {
+  color:#a3262e;
+  font-weight:600;
+}
+
+footer {
+  margin-top:28px;
+  color:var(--muted);
+  font-size:.85rem;
+}
+
+@media(prefers-reduced-motion:no-preference) {
+  .status {
+    animation:stamp .28s ease-out;
+  }
+}
+
+@keyframes stamp {
+  from {
+    transform:rotate(-2deg) scale(1.35);
+    opacity:0;
+  }
+  to {
+    transform:rotate(-2deg) scale(1);
+    opacity:1;
+  }
+}
 </style>
 </head>
+
 <body>
+
 <div class="wrap">
+
   <header>
     <h1>IssueRoute</h1>
-<<<<<<< HEAD
     <p>Write a complaint. See which department gets it.</p>
-=======
->>>>>>> 1c30fbe (redesign the UI)
   </header>
 
   <div class="grid">
+
     <section class="panel">
-<<<<<<< HEAD
+
       <label for="complaint">Complaint</label>
-      <textarea id="complaint" maxlength="1000" placeholder="Describe the problem in your own words, for example what happened and where."></textarea>
-=======
-      <label for="complaint">Enter Complaint</label>
-      <textarea id="complaint" maxlength="1000" placeholder="Enter the problem"></textarea>
->>>>>>> 1c30fbe (redesign the UI)
+
+      <textarea
+        id="complaint"
+        maxlength="1000"
+        placeholder="Describe the problem in your own words, for example what happened and where."
+      ></textarea>
+
       <div class="row">
         <span class="count" id="count">0 / 1000</span>
         <button class="go" id="send">Route complaint</button>
@@ -82,174 +329,280 @@ footer{margin-top:28px;color:var(--muted);font-size:.85rem}
 
       <div class="try">
         <p>Try an example</p>
-        <button type="button" data-t="My fee payment was successful, but the student portal still shows unpaid.">Fee payment shows unpaid</button>
-        <button type="button" data-t="The hostel bathroom has water leakage and the washroom needs repair.">Hostel bathroom leakage</button>
-        <button type="button" data-t="I want to organise a photography club event in the college.">Photography club event request</button>
+
+        <button type="button" data-t="My fee payment was successful, but the student portal still shows unpaid.">
+          Fee payment shows unpaid
+        </button>
+
+        <button type="button" data-t="The hostel bathroom has water leakage and the washroom needs repair.">
+          Hostel bathroom leakage
+        </button>
+
+        <button type="button" data-t="I want to organise a photography club event in the college.">
+          Photography club event request
+        </button>
       </div>
+
     </section>
 
     <section class="panel slip" aria-live="polite" id="result">
+
       <div class="empty">
         <strong>No complaint routed yet</strong>
-<<<<<<< HEAD
         The department and the decision will show up here.
       </div>
+
     </section>
+
   </div>
 
-  <footer>Complaints the model is unsure about go to a person for review instead of being routed automatically.</footer>
+  <footer>
+    Complaints the model is unsure about go to a person for review instead of being routed automatically.
+  </footer>
+
 </div>
 
 <script>
+
 const box = document.getElementById("complaint");
 const btn = document.getElementById("send");
 const out = document.getElementById("result");
 const count = document.getElementById("count");
 
-box.addEventListener("input", () => { count.textContent = box.value.length + " / 1000"; });
+// Character counter
 
-document.querySelectorAll(".try button").forEach(b => {
-  b.addEventListener("click", () => {
-    box.value = b.dataset.t;
-    box.dispatchEvent(new Event("input"));
-    box.focus();
-  });
+box.addEventListener("input", () => {
+  count.textContent = box.value.length + " / 1000";
 });
 
-function el(tag, cls, text){
-  const e = document.createElement(tag);
-  if (cls) e.className = cls;
-  if (text !== undefined) e.textContent = text;
-  return e;
-}
-
-function show(d){
-  out.replaceChildren();
-  const auto = d.status === "Auto Routed";
-  const multi = d.status === "Multiple Departments Detected";
-  out.appendChild(el("div", "status " + (auto ? "s-ok" : multi ? "s-multi" : "s-warn"),
-    auto ? "Routed automatically" : multi ? "Sent to several departments" : "Needs a person to review"));
-
-  const dl = el("dl");
-  dl.appendChild(el("dt", null, d.departments.length > 1 ? "Departments" : "Department"));
-  const dd = el("dd");
-  if (d.departments.length === 0){
-    dd.appendChild(el("span", "dept", "Not decided"));
-  } else if (d.departments.length === 1){
-    dd.appendChild(el("span", "dept", d.departments[0]));
-  } else {
-    const w = el("div", "dept depts");
-    d.departments.forEach(x => w.appendChild(el("span", null, x)));
-    dd.appendChild(w);
-  }
-  dl.appendChild(dd);
-
-  dl.appendChild(el("dt", null, "Complaint type"));
-  dl.appendChild(el("dd", null, d.complaint_type));
-
-  if (typeof d.margin === "number"){
-    dl.appendChild(el("dt", null, "Gap between best and second-best department (needs 0.3 or more)"));
-    const dd2 = el("dd", null, d.margin.toFixed(2));
-    const g = el("div", "gap"); const i = el("i");
-    i.style.width = Math.min(100, d.margin / 1.0 * 100) + "%";
-    g.appendChild(i); dd2.appendChild(g);
-    dl.appendChild(dd2);
-  }
-  out.appendChild(dl);
-  if (d.message) out.appendChild(el("div", "note", d.message));
-}
-
-=======
-      </div>
-    </section>
-  </div>
-</div>
-
-<script>
-const box = document.getElementById("complaint");
-const btn = document.getElementById("send");
-const out = document.getElementById("result");
-const count = document.getElementById("count");
-
-box.addEventListener("input", () => { count.textContent = box.value.length + " / 1000"; });
+// Example complaint buttons
 
 document.querySelectorAll(".try button").forEach(b => {
+
   b.addEventListener("click", () => {
+
     box.value = b.dataset.t;
+
     box.dispatchEvent(new Event("input"));
+
     box.focus();
+
   });
+
 });
 
-function el(tag, cls, text){
+// Create HTML elements
+
+function el(tag, cls, text) {
+
   const e = document.createElement(tag);
+
   if (cls) e.className = cls;
+
   if (text !== undefined) e.textContent = text;
+
   return e;
+
 }
 
-function show(d){
+// Display prediction result
+
+function show(d) {
+
   out.replaceChildren();
+
+  const departments = Array.isArray(d.departments)
+    ? d.departments
+    : [];
+
   const auto = d.status === "Auto Routed";
+
   const multi = d.status === "Multiple Departments Detected";
-  out.appendChild(el("div", "status " + (auto ? "s-ok" : multi ? "s-multi" : "s-warn"),
-    auto ? "Routed automatically" : multi ? "Sent to several departments" : "Needs a person to review"));
+
+  out.appendChild(
+    el(
+      "div",
+      "status " + (auto ? "s-ok" : multi ? "s-multi" : "s-warn"),
+      auto
+        ? "Routed automatically"
+        : multi
+          ? "Sent to several departments"
+          : "Needs a person to review"
+    )
+  );
 
   const dl = el("dl");
-  dl.appendChild(el("dt", null, d.departments.length > 1 ? "Departments" : "Department"));
+
+  dl.appendChild(
+    el(
+      "dt",
+      null,
+      departments.length > 1 ? "Departments" : "Department"
+    )
+  );
+
   const dd = el("dd");
-  if (d.departments.length === 0){
-    dd.appendChild(el("span", "dept", "Not decided"));
-  } else if (d.departments.length === 1){
-    dd.appendChild(el("span", "dept", d.departments[0]));
+
+  if (departments.length === 0) {
+
+    dd.appendChild(
+      el("span", "dept", "Not decided")
+    );
+
+  } else if (departments.length === 1) {
+
+    dd.appendChild(
+      el("span", "dept", departments[0])
+    );
+
   } else {
+
     const w = el("div", "dept depts");
-    d.departments.forEach(x => w.appendChild(el("span", null, x)));
-    dd.appendChild(w);
-  }
-  dl.appendChild(dd);
 
-  dl.appendChild(el("dt", null, "Complaint type"));
-  dl.appendChild(el("dd", null, d.complaint_type));
-
-  if (typeof d.margin === "number"){
-    dl.appendChild(el("dt", null, "Gap between best and second-best department (needs 0.3 or more)"));
-    const dd2 = el("dd", null, d.margin.toFixed(2));
-    const g = el("div", "gap"); const i = el("i");
-    i.style.width = Math.min(100, d.margin / 1.0 * 100) + "%";
-    g.appendChild(i); dd2.appendChild(g);
-    dl.appendChild(dd2);
-  }
-  out.appendChild(dl);
-  if (d.message) out.appendChild(el("div", "note", d.message));
-}
-
->>>>>>> 1c30fbe (redesign the UI)
-function fail(msg){
-  out.replaceChildren(el("div", "err", msg));
-}
-
-async function send(){
-  const text = box.value.trim();
-  if (!text){ fail("Write a complaint first."); box.focus(); return; }
-  btn.disabled = true; btn.textContent = "Routing…";
-  try{
-    const r = await fetch("/predict", {
-      method: "POST",
-      headers: {"Content-Type": "application/json"},
-      body: JSON.stringify({complaint: text})
+    departments.forEach(x => {
+      w.appendChild(el("span", null, x));
     });
-    const d = await r.json();
-    if (!r.ok) fail(d.error || "Something went wrong. Try again.");
-    else show(d);
-  }catch(e){
-    fail("Could not reach the server. Check that the Flask app is running.");
-  }finally{
-    btn.disabled = false; btn.textContent = "Route complaint";
+
+    dd.appendChild(w);
+
   }
+
+  dl.appendChild(dd);
+
+  dl.appendChild(
+    el("dt", null, "Complaint type")
+  );
+
+  dl.appendChild(
+    el("dd", null, d.complaint_type || "Not specified")
+  );
+
+  if (typeof d.margin === "number") {
+
+    dl.appendChild(
+      el(
+        "dt",
+        null,
+        "Gap between best and second-best department (needs 0.3 or more)"
+      )
+    );
+
+    const dd2 = el("dd", null, d.margin.toFixed(2));
+
+    const g = el("div", "gap");
+
+    const i = el("i");
+
+    i.style.width =
+      Math.min(100, Math.max(0, d.margin / 1.0 * 100)) + "%";
+
+    g.appendChild(i);
+
+    dd2.appendChild(g);
+
+    dl.appendChild(dd2);
+
+  }
+
+  out.appendChild(dl);
+
+  if (d.message) {
+    out.appendChild(
+      el("div", "note", d.message)
+    );
+  }
+
 }
+
+// Display error
+
+function fail(msg) {
+
+  out.replaceChildren(
+    el("div", "err", msg)
+  );
+
+}
+
+// Send complaint to Flask backend
+
+async function send() {
+
+  const complaint = box.value.trim();
+
+  if (!complaint) {
+
+    fail("Write a complaint first.");
+
+    box.focus();
+
+    return;
+
+  }
+
+  btn.disabled = true;
+
+  btn.textContent = "Routing…";
+
+  try {
+
+    const r = await fetch("/predict", {
+
+      method: "POST",
+
+      headers: {
+        "Content-Type": "application/json"
+      },
+
+      body: JSON.stringify({
+        complaint: complaint
+      })
+
+    });
+
+    const d = await r.json();
+
+    if (!r.ok) {
+
+      fail(d.error || "Something went wrong. Try again.");
+
+    } else {
+
+      show(d);
+
+    }
+
+  } catch (e) {
+
+    fail("Could not reach the server. Check that the Flask app is running.");
+
+  } finally {
+
+    btn.disabled = false;
+
+    btn.textContent = "Route complaint";
+
+  }
+
+}
+
+// Button click event
+
 btn.addEventListener("click", send);
-box.addEventListener("keydown", e => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) send(); });
+
+// Ctrl + Enter to submit
+
+box.addEventListener("keydown", e => {
+
+  if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) {
+
+    send();
+
+  }
+
+});
+
 </script>
+
 </body>
 </html>
